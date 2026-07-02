@@ -96,9 +96,13 @@ export class UnsplashClient {
     }
 
     return data.results.map((photo) => {
-      const description =
-        photo.description ?? (photo as { alt_description?: string | null }).alt_description ?? null;
-      const altText = (description ?? `Photo by ${photo.user.name}`).replace(/[[\]]/g, "");
+      const altDescription = (photo as { alt_description?: string | null }).alt_description ?? null;
+      const description = photo.description ?? altDescription;
+
+      const title = (altDescription ?? `${params.query}の画像`).replace(/[[\]]/g, "");
+      const caption =
+        description && description !== altDescription ? description.replace(/[[\]]/g, "") : null;
+      const linkText = caption ? `${title} - ${caption}` : title;
 
       return {
         id: photo.id,
@@ -119,7 +123,7 @@ export class UnsplashClient {
         },
         unsplashLink: photo.links.html,
         attribution: buildAttribution(photo.user.name, photo.user.links.html),
-        previewMarkdown: `![${altText}](${photo.urls.small})`,
+        previewMarkdown: `- [${linkText}](${photo.urls.regular}) — Photo by ${photo.user.name} on Unsplash`,
       };
     });
   }
