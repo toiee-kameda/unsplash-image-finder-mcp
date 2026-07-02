@@ -4,6 +4,12 @@
   "description": "Local MCP server that searches Unsplash for images and returns CDN URLs",
   "type": "module",
   "main": "dist/index.js",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/toiee-kameda/unsplash-image-finder-mcp.git"
+  },
+  "homepage": "https://github.com/toiee-kameda/unsplash-image-finder-mcp",
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",

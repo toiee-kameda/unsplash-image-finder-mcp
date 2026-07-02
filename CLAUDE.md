@@ -6,6 +6,7 @@ Claude Desktop Extension (`.mcpb`) that exposes Unsplash search as two MCP tools
 - `npm run build` — compile TypeScript (`src/` → `dist/`)
 - `npm run start` — run the compiled server directly via stdio (for local testing)
 - `npm run pack:mcpb` — build, prune dev deps, pack into `unsplash-image-finder-mcp.mcpb`, then `npm install` to restore dev deps. **Required after any `src/` change** — an already-installed Desktop extension only picks up `dist/` via a repacked `.mcpb`, not live edits.
+- Release: bump `version` in both `package.json` and `manifest.json` together, commit, then `git tag vX.Y.Z && git push --tags`. `.github/workflows/release.yml` builds the `.mcpb` on tag push and attaches it to a GitHub Release — don't hand-build and upload `.mcpb` releases locally.
 
 ### Architecture
 - `src/index.ts` — registers the two tools via `@modelcontextprotocol/sdk` `McpServer` over stdio
