@@ -1,6 +1,6 @@
 {
   "name": "unsplash-image-finder-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local MCP server that searches Unsplash for images and returns CDN URLs",
   "type": "module",
   "main": "dist/index.js",

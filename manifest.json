@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "unsplash-image-finder-mcp",
   "display_name": "Unsplash Image Finder",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Unsplashから画像を検索し、生成コンテンツで使えるCDN URLを取得します",
   "long_description": "検索キーワードに一致するUnsplashの写真を検索し、すぐに使えるCDN URL・画像サイズ・撮影者クレジット付きで複数の候補を返します。Unsplash APIガイドラインで求められる利用記録用のツールも含みます。",
   "author": {
