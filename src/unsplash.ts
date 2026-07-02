@@ -48,17 +48,17 @@ export interface ImageCandidate {
   previewMarkdown: string;
 }
 
-const APP_NAME = "mcp-getimage";
+const APP_NAME = "unsplash-image-finder-mcp";
 
 function describeUnsplashError(status: number, errors: string[] | undefined): string {
-  const detail = errors?.join("; ") ?? "Unknown error";
+  const detail = errors?.join("; ") ?? "不明なエラー";
   if (status === 401) {
-    return `Unsplash rejected the Access Key (401: ${detail}). Check the key in the extension's settings.`;
+    return `UnsplashにAccess Keyを拒否されました（401: ${detail}）。拡張機能の設定でキーを確認してください。`;
   }
   if (status === 403) {
-    return `Unsplash rate limit exceeded (403: ${detail}). Demo apps are limited to 50 requests/hour; wait for the limit to reset or apply for Production access.`;
+    return `Unsplashのレート制限を超過しました（403: ${detail}）。デモアプリは1時間あたり50リクエストまでです。制限のリセットを待つか、Production accessを申請してください。`;
   }
-  return `Unsplash API error (${status}): ${detail}`;
+  return `Unsplash APIエラー（${status}）: ${detail}`;
 }
 
 function buildAttribution(photographerName: string, photographerProfileUrl: string) {

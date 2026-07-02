@@ -1,11 +1,11 @@
-## mcp-getimage
+## unsplash-image-finder-mcp
 
 Claude Desktop Extension (`.mcpb`) that exposes Unsplash search as two MCP tools: `search_images`, `use_image`. Local stdio server, not a remote/hosted MCP connector.
 
 ### Commands
 - `npm run build` — compile TypeScript (`src/` → `dist/`)
 - `npm run start` — run the compiled server directly via stdio (for local testing)
-- `npm run pack:mcpb` — build, prune dev deps, pack into `mcp-getimage.mcpb`, then `npm install` to restore dev deps. **Required after any `src/` change** — an already-installed Desktop extension only picks up `dist/` via a repacked `.mcpb`, not live edits.
+- `npm run pack:mcpb` — build, prune dev deps, pack into `unsplash-image-finder-mcp.mcpb`, then `npm install` to restore dev deps. **Required after any `src/` change** — an already-installed Desktop extension only picks up `dist/` via a repacked `.mcpb`, not live edits.
 
 ### Architecture
 - `src/index.ts` — registers the two tools via `@modelcontextprotocol/sdk` `McpServer` over stdio

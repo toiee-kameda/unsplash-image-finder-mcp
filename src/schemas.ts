@@ -1,18 +1,18 @@
 import { z } from "zod";
 
 export const searchImagesInputShape = {
-  query: z.string().min(1).describe("Search keywords, e.g. 'mountain sunrise'"),
+  query: z.string().min(1).describe("検索キーワード（例: '山 夕焼け'）"),
   count: z
     .number()
     .int()
     .min(1)
     .max(30)
     .optional()
-    .describe("Number of candidates to return (default 6, max 30)"),
+    .describe("返す候補の数（デフォルト6、最大30）"),
   orientation: z
     .enum(["landscape", "portrait", "squarish"])
     .optional()
-    .describe("Filter by image orientation"),
+    .describe("画像の向きで絞り込む"),
   color: z
     .enum([
       "black_and_white",
@@ -28,9 +28,9 @@ export const searchImagesInputShape = {
       "blue",
     ])
     .optional()
-    .describe("Filter by dominant color"),
+    .describe("主要な色で絞り込む"),
 };
 
 export const useImageInputShape = {
-  photoId: z.string().min(1).describe("The `id` of the photo returned by search_images"),
+  photoId: z.string().min(1).describe("search_imagesが返した写真の `id`"),
 };

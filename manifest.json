@@ -1,10 +1,10 @@
 {
   "manifest_version": "0.3",
-  "name": "mcp-getimage",
+  "name": "unsplash-image-finder-mcp",
   "display_name": "Unsplash Image Finder",
   "version": "0.1.0",
-  "description": "Search Unsplash for images and get CDN URLs for use in generated content",
-  "long_description": "Searches Unsplash for photos matching a query and returns multiple candidates with ready-to-use CDN URLs, dimensions, and photographer attribution. Includes a companion tool to record image usage as required by the Unsplash API guidelines.",
+  "description": "Unsplashから画像を検索し、生成コンテンツで使えるCDN URLを取得します",
+  "long_description": "検索キーワードに一致するUnsplashの写真を検索し、すぐに使えるCDN URL・画像サイズ・撮影者クレジット付きで複数の候補を返します。Unsplash APIガイドラインで求められる利用記録用のツールも含みます。",
   "author": {
     "name": "kame@toiee.jp"
   },
@@ -24,7 +24,7 @@
     "access_key": {
       "type": "string",
       "title": "Unsplash Access Key",
-      "description": "Access Key from your app at unsplash.com/developers",
+      "description": "unsplash.com/developers で作成したアプリのAccess Key",
       "sensitive": true,
       "required": true
     }
@@ -32,11 +32,11 @@
   "tools": [
     {
       "name": "search_images",
-      "description": "Search Unsplash and return multiple image candidates with CDN URLs"
+      "description": "Unsplashを検索し、CDN URL付きの画像候補を複数返します"
     },
     {
       "name": "use_image",
-      "description": "Track usage of a selected image per Unsplash API guidelines"
+      "description": "Unsplash APIガイドラインに基づき、選択した画像の利用を記録します"
     }
   ]
 }

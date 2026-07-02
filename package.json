@@ -1,5 +1,5 @@
 {
-  "name": "mcp-getimage",
+  "name": "unsplash-image-finder-mcp",
   "version": "0.1.0",
   "description": "Local MCP server that searches Unsplash for images and returns CDN URLs",
   "type": "module",
@@ -7,7 +7,7 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
-    "pack:mcpb": "npm run build && npm prune --omit=dev && npx --yes @anthropic-ai/mcpb pack . mcp-getimage.mcpb && npm install"
+    "pack:mcpb": "npm run build && npm prune --omit=dev && npx --yes @anthropic-ai/mcpb pack . unsplash-image-finder-mcp.mcpb && npm install"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
