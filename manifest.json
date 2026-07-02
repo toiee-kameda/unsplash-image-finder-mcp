@@ -1,0 +1,42 @@
+{
+  "manifest_version": "0.3",
+  "name": "mcp-getimage",
+  "display_name": "Unsplash Image Finder",
+  "version": "0.1.0",
+  "description": "Search Unsplash for images and get CDN URLs for use in generated content",
+  "long_description": "Searches Unsplash for photos matching a query and returns multiple candidates with ready-to-use CDN URLs, dimensions, and photographer attribution. Includes a companion tool to record image usage as required by the Unsplash API guidelines.",
+  "author": {
+    "name": "kame@toiee.jp"
+  },
+  "privacy_policies": ["https://unsplash.com/privacy"],
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/index.js"],
+      "env": {
+        "UNSPLASH_ACCESS_KEY": "${user_config.access_key}"
+      }
+    }
+  },
+  "user_config": {
+    "access_key": {
+      "type": "string",
+      "title": "Unsplash Access Key",
+      "description": "Access Key from your app at unsplash.com/developers",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "tools": [
+    {
+      "name": "search_images",
+      "description": "Search Unsplash and return multiple image candidates with CDN URLs"
+    },
+    {
+      "name": "use_image",
+      "description": "Track usage of a selected image per Unsplash API guidelines"
+    }
+  ]
+}
